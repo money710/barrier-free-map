@@ -973,7 +973,7 @@ function dijkstra(startNode, endNode, costFn, exemptLinks = new Set()) {
   return { cost: dist[endNode], length, links };
 }
 
-// 경로 찾기: 1차로 급경사를 피하는 길, 없으면 2차로 급경사를 가장 덜 지나는 길
+// 길찾기: 1차로 급경사를 피하는 길, 없으면 2차로 급경사를 가장 덜 지나는 길
 // (나중에 pgRouting으로 바꿀 때는 이 함수 안쪽만 교체)
 function findRoute(startNode, endNode, exemptStart = true, exemptEnd = true) {
   // 출발·도착 출입구에 붙은 연결선 = 출입구 경사로 → 급경사 판단에서 제외하고 따로 안내
@@ -1108,10 +1108,10 @@ const routePanel = document.createElement("div");
 routePanel.id = "route-panel";
 routePanel.className = "route-panel";
 routePanel.setAttribute("role", "dialog");
-routePanel.setAttribute("aria-label", "경로 찾기");
+routePanel.setAttribute("aria-label", "길찾기");
 routePanel.innerHTML = `
   <div class="rp-head">
-    <span class="rp-title">경로 찾기</span>
+    <span class="rp-title">길찾기</span>
     <button type="button" class="rp-close" aria-label="길찾기 닫기">×</button>
   </div>
   <div class="rp-sel">
