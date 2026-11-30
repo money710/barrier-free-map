@@ -1108,10 +1108,10 @@ const routePanel = document.createElement("div");
 routePanel.id = "route-panel";
 routePanel.className = "route-panel";
 routePanel.setAttribute("role", "dialog");
-routePanel.setAttribute("aria-label", "휠체어 경로 찾기");
+routePanel.setAttribute("aria-label", "경로 찾기");
 routePanel.innerHTML = `
   <div class="rp-head">
-    <span class="rp-title">휠체어 경로 찾기</span>
+    <span class="rp-title">경로 찾기</span>
     <button type="button" class="rp-close" aria-label="길찾기 닫기">×</button>
   </div>
   <div class="rp-sel">
@@ -1180,7 +1180,7 @@ function render() {
   }
 
   const r = drawRoute(pickStart.id, pickEnd.id);
-  if (!r) { showPicks(null); rpResult.textContent = "휠체어로 이동할 수 있는 경로가 없습니다. 다른 출입구를 골라 보세요."; return; }
+  if (!r) { showPicks(null); rpResult.textContent = "이동할 수 있는 경로가 없습니다. 다른 출입구를 골라 보세요."; return; }
   showPicks([pickStart.id, pickEnd.id]);   // 경로가 나오면 출발·도착 출입구만 남김
 
   // 길 위의 급경사 (출발·도착 출입구 경사로는 제외)
