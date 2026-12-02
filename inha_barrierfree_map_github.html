@@ -762,8 +762,10 @@ const entLayer = L.geoJSON(okEntrances, {
     const p = f.properties;
     const [label, color] = ENT[p.wheelchair] || ["미조사", "#8D96A3"];
     const bname = B[p.entrance_id.split("-")[0]]?.p.name || B[p.building_id]?.p.name || "";
+    const title = [bname, p.name || p.entrance_id].filter(Boolean).join(" ");
     layer.bindPopup(`
-      <div class="pop-head">${esc(p.name || p.entrance_id)}<small>${esc(bname)} ${floorName(p.floor)} 연결</small></div>
+      <div class="pop-head">${esc(title)}<small>${floorName(p.floor)} 연결</small></div>
+      <div class="pop-body"><dl>
       <div class="pop-body"><dl>
         <dt>휠체어</dt><dd><span class="badge" style="background:${color}">${label}</span></dd>
         <dt>출입문</dt><dd><span class="badge" style="background:${DOOR_COLORS[doorKey(p)]}">${DOOR[p.door_type] ?? "미조사"}</span></dd>
