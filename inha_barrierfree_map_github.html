@@ -768,7 +768,7 @@ const entLayer = L.geoJSON(okEntrances, {
         <dt>휠체어</dt><dd><span class="badge" style="background:${color}">${label}</span></dd>
         <dt>출입문</dt><dd><span class="badge" style="background:${DOOR_COLORS[doorKey(p)]}">${DOOR[p.door_type] ?? "미조사"}</span></dd>
         <dt>휠체어 진입로</dt><dd>${HAS[p.ramp] ?? "미조사"}</dd>
-        <dt>진입 경사도</dt><dd>${rampRow(p.entrance_id, p.ramp_degree)}</dd>
+        <dt>출입구 경사도</dt><dd>${rampRow(p.entrance_id, p.ramp_degree)}</dd>
       </dl>${p.note ? `<p style="margin:8px 0 0">${esc(p.note)}</p>` : ""}</div>`,
       { autoPanPaddingTopLeft: [20, 180], autoPanPaddingBottomRight: [70, 260] });
   },
