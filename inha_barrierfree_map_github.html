@@ -905,7 +905,7 @@ const slopeLayer = L.geoJSON(NET_LINKS, {
 const RELAXED_W = 1.5;       // 완화기준 구간: 거리 × 1.5
 const SHORT_STEEP_M = 10;    // 이 길이(m) 이하의 짧은 급경사는 1차 탐색에서도 지나갈 수 있음
 const SHORT_STEEP_W = 10;    // 짧은 급경사 1m = 평지 10m (우회로가 이보다 짧으면 우회, 훨씬 멀면 짧은 급경사로 통과)
-const STEEP_W = 50;          // 2차 탐색(급경사를 피할 수 없을 때) 급경사 1m = 평지 50m
+const STEEP_W = 40;          // 2차 탐색(급경사를 피할 수 없을 때) 급경사 1m = 평지 50m
 // 출발·도착 출입구의 연결선(출입구 경사로)은 어차피 지나야 하므로 급경사 판단에서 뺌 (exempt)
 const COST_AVOID = (p, exempt) => {   // 1차: 급경사(기준초과)는 아예 지나가지 않음
   if (exempt) return p.length;
